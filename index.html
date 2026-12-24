@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>დედოფლისწყარო 3D</title>
+<meta name="claude:search" content="A 3D game of Dedoplistskaro municipality in Georgia at true scale. You ride a bicycle in first person or fly over its real streets, villages, fields, rivers and forests, with a map, a search box and day and night. It looks like a realistic open-world cycling game or a 3D map of the region. დედოფლისწყარო 3D, ველოსიპედი, რუკა.">
+<meta name="description" content="დედოფლისწყაროს მუნიციპალიტეტი ნამდვილი ზომით: იარე ველოსიპედით ან გადაუფრინე. Dedoplistskaro municipality, Georgia, in true-scale 3D.">
+<meta name="theme-color" content="#1b1c17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="დედოფლისწყარო 3D">
+<meta property="og:description" content="მთელი მუნიციპალიტეტი ნამდვილი ზომით: იარე ველოსიპედით ან გადაუფრინე.">
+<meta property="og:url" content="https://iraklidnl.github.io/dedoplistskaro-3d/">
+<meta property="og:image" content="https://iraklidnl.github.io/dedoplistskaro-3d/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a1f2b'/%3E%3Cg fill='none' stroke='%23f6f1df' stroke-width='2.2'%3E%3Ccircle cx='9' cy='20' r='5'/%3E%3Ccircle cx='23' cy='20' r='5'/%3E%3Cpath d='M9 20l5-9h7l2 9M14 11l4 9H9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="დედოფლისწყაროს 3D ხედი"></canvas>
+
+<div id="hud" hidden>
+  <div id="where"><b></b><span></span></div>
+  <nav id="bar">
+    <button data-a="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span>ძებნა</span><kbd>/</kbd></button>
+    <button data-a="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>რუკა</span><kbd>M</kbd></button>
+    <button data-a="fly"><svg viewBox="0 0 24 24"><path d="M3 12l18-8-6 17-4-7z"/></svg><span>გადაფრენა</span><kbd>F</kbd></button>
+    <button data-a="time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>დრო</span><kbd>T</kbd></button>
+    <button data-a="sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path class="wv" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="mu" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>ხმა</span><kbd>N</kbd></button>
+    <button data-a="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg><span>შესახებ</span></button>
+  </nav>
+  <div id="time" class="pop" hidden><label for="hour">დღის დრო <output id="clock">16:30</output></label><input id="hour" type="range" min="0" max="23.9" step="0.1" value="16.5"><div><button data-h="7">დილა</button><button data-h="13">შუადღე</button><button data-h="19.2">საღამო</button><button data-h="22.5">ღამე</button></div></div>
+  <button id="minib" data-a="map" aria-label="დიდი რუკა"><canvas id="mini" width="400" height="400"></canvas></button>
+  <div id="speed"><b>0</b><span>კმ/სთ</span><i></i></div>
+  <div id="stick" hidden><i></i></div>
+  <div id="tb"><button data-k="ShiftLeft">სწრაფად</button><button data-k="Space" class="brk"></button><button data-k="KeyC" class="dn">ქვევით</button></div>
+</div>
+
+<section id="start">
+  <div>
+    <p class="eye">საქართველოს 3D გაციფრულება</p>
+    <h1>დედოფლისწყარო</h1>
+    <p class="lead">მთელი მუნიციპალიტეტი ნამდვილი ზომით: ქუჩები, სახლები, მინდვრები და ხეობები იქ, სადაც სინამდვილეშია. იარე ველოსიპედით ან გადაუფრინე.</p>
+    <button id="go" disabled><span>იტვირთება</span><i></i></button>
+    <p class="or">ან დაიწყე აქედან</p>
+    <ul id="stars"></ul>
+    <div class="keys"><span><kbd>W</kbd> პედალი</span><span><kbd>A</kbd><kbd>D</kbd> საჭე</span><span><kbd>S</kbd> მუხრუჭი</span><span><kbd>Shift</kbd> სწრაფად</span><span><kbd>F</kbd> გადაფრენა</span><span><kbd>R</kbd> გზაზე დაბრუნება</span></div>
+    <p class="keys touch">მარცხენა ცერით მართავ, მარჯვენათი იხედები.</p>
+    <button class="link" data-a="about">მადლობა და წყაროები</button>
+  </div>
+</section>
+
+<section id="find" class="sheet" hidden><header><input id="q" type="search" placeholder="სოფელი, ქუჩა, ეკლესია" autocomplete="off" spellcheck="false" aria-label="ძებნა"><button data-a="close" aria-label="დახურვა">✕</button></header><ul id="res"></ul></section>
+<section id="big" hidden><canvas></canvas><div class="zoom"><button data-z="1.6" aria-label="მიახლოება">+</button><button data-z="0.625" aria-label="დაშორება">−</button><button data-z="me" aria-label="ჩემი ადგილი"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><button class="x" data-a="close" aria-label="დახურვა">✕</button><div id="pick" hidden><b></b><span></span><button>აქ გადასვლა</button></div></section>
+<section id="about" class="sheet" hidden><header><h2>მადლობა და წყაროები</h2><button data-a="close" aria-label="დახურვა">✕</button></header><div id="cred"></div></section>
+<div id="note" role="status"></div><div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+ "items": [
+  {
+   "name": "MakeHuman: ადამიანის საბაზო მოდელი, ჩონჩხი და ფორმები",
+   "author": "MakeHuman-ის გუნდი: Data Collection AB, Joel Palmius, Jonas Hauquier",
+   "link": "https://github.com/makehumancommunity/makehuman",
+   "licence": "CC0 1.0",
+   "changes": "base.obj, default.mhskel, default_weights.mhw და ასაკის, სქესის და აღნაგობის ფორმები. ათ ადამიანად იქცა, შემცირდა დაახლოებით 2 700 და 190 სამკუთხედამდე, ტუჩები შეერთდა, ჩონჩხი 22 ძვლამდე გამარტივდა",
+   "files": [
+    "models/life.bin"
+   ]
+  },
+  {
+   "name": "MakeHuman system assets: ტანსაცმელი, ფეხსაცმელი, თმა, თვალები და კანი",
+   "author": "makehuman_system (MakeHuman-ის გუნდი)",
+   "link": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "licence": "CC0 1.0",
+   "changes": "male_casualsuit01, 04, 05, 06, male_elegantsuit01, female_casualsuit01, 02, female_elegantsuit01, shoes01, 03, 04, 05, 06, short02, short04, ponytail01, braid01, eyebrow001, low-poly, brown_eye და ღია კანის ხუთი სურათი. წარწერები და ლოგოები მოშორდა, ფერები შეიცვალა, სურათები შემცირდა და გაერთიანდა",
+   "files": [
+    "models/life.bin",
+    "models/tex.bin"
+   ]
+  },
+  {
+   "name": "ადამიანების მოძრაობა, კეპი, თავსაფარი, მწყემსის ნაბდის ქუდი და ჯოხი",
+   "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+   "link": "",
+   "licence": "საკუთარი ნამუშევარი",
+   "changes": "",
+   "files": [
+    "models/life.bin"
+   ]
+  },
+  {
+   "name": "მანქანები, ავტობუსი, სატვირთო, ტრაქტორი და კომბაინი",
+   "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+   "link": "",
+   "licence": "საკუთარი ნამუშევარი",
+   "changes": "ფორმა კოდით აიგო რეალური ზომებით. მარკის ნიშნები და ნომრები არ აქვს",
+   "files": [
+    "models/life.bin",
+    "models/tex.bin"
+   ]
+  },
+  {
+   "name": "ცხვარი, ძროხა, ცხენი, ძაღლი, ქათამი, ინდაური, ორბი, ყვავი და მერცხალი",
+   "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+   "link": "",
+   "licence": "საკუთარი ნამუშევარი",
+   "changes": "ფორმა, ბეწვი, ბუმბული და მოძრაობა კოდით აიგო",
+   "files": [
+    "models/life.bin",
+    "models/tex.bin"
+   ]
+  }
+ ]
+}

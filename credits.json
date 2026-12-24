@@ -1,0 +1,983 @@
+{
+ "intro": [
+  "ნამდვილია: გზები, შენობების კონტურები, წყალი, რელიეფი, მიწის ფერი, მაღალი ძაბვის ხაზები, რკინიგზა და სახელები. ისინი ღია რუკებიდან და თანამგზავრული სურათიდან მოდის. ცნობილი ადგილები ცალკე აიგო, ფოტოების მიხედვით.",
+  "მიახლოებულია: მიწის სიმაღლე (დაახლოებით 30-მეტრიანი გაზომვებიდან), ხრამების და კლდეების წვრილი ფორმა, შენობების სართულები, გზის სიგანე, ტროტუარები, ეზოების საზღვრები და ხეების ზუსტი ადგილი.",
+  "გამოგონილია: ჩვეულებრივი სახლების ფერი, მასალა და ფანჯრები, ღობეები, სოფლის ბოძები, მანქანები, გამვლელები და ცხოველები. ადგილობრივს ჰგავს, მაგრამ კონკრეტულ სახლს ან ადამიანს არ იმეორებს.",
+  "კასრისწყალი და მიწა მის გარშემო ახმეტის მუნიციპალიტეტს ეკუთვნის, თუმცა დედოფლისწყაროს შუაშია. თამაშში ისიც არის, რადგან ვაშლოვანის გზა იქ გადის.",
+  "თამაშის რუკის მონაცემები აგებულია OpenStreetMap-ისა და Overture Maps-ის ღია მონაცემებზე და იმავე პირობით ვრცელდება: Open Database License (ODbL) 1.0."
+ ],
+ "groups": [
+  {
+   "title": "რუკა და მონაცემები",
+   "items": [
+    {
+     "name": "Overture Maps, გამოშვება 2026-12-16.0",
+     "author": "Overture Maps Foundation",
+     "link": "https://overturemaps.org",
+     "licence": "ODbL 1.0",
+     "changes": "შენობები, გზები, წყალი და მიწის ტიპები მოიჭრა მუნიციპალიტეტის საზღვარზე და გადავიდა მეტრებში. გზის ღერძები დაგლუვდა, შენობის კონტურები მართკუთხედებად დაიშალა",
+     "files": [
+      "data/p/*.bin",
+      "data/world.json",
+      "data/places.json"
+     ]
+    },
+    {
+     "name": "OpenStreetMap",
+     "author": "© OpenStreetMap-ის მონაწილეები",
+     "link": "https://www.openstreetmap.org/copyright",
+     "licence": "ODbL 1.0",
+     "changes": "გზების, სახელების და საჯარო ადგილების საწყისი წყარო",
+     "files": [
+      "data/p/*.bin",
+      "data/places.json",
+      "region.json"
+     ]
+    },
+    {
+     "name": "Global ML Building Footprints",
+     "author": "Microsoft",
+     "link": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+     "licence": "ODbL 1.0",
+     "changes": "შენობების კონტურების დიდი ნაწილი, Overture Maps-იდან",
+     "files": [
+      "data/p/*.bin"
+     ]
+    },
+    {
+     "name": "გზების 51 მონაკვეთი",
+     "author": "TomTom",
+     "link": "https://overturemaps.org",
+     "licence": "ODbL 1.0",
+     "changes": "Overture Maps-იდან",
+     "files": [
+      "data/p/*.bin"
+     ]
+    },
+    {
+     "name": "ESA WorldCover",
+     "author": "© ESA WorldCover პროექტი, Copernicus Sentinel-ის შეცვლილი მონაცემებით",
+     "link": "https://esa-worldcover.org",
+     "licence": "CC BY 4.0",
+     "changes": "ტყის, ბუჩქნარის და მინდვრის საზღვრები გადავიდა 10-მეტრიან ბადეზე",
+     "files": [
+      "data/p/*.bin"
+     ]
+    },
+    {
+     "name": "Terrain Tiles",
+     "author": "Mapzen / Tilezen; SRTM და GMTED2010: U.S. Geological Survey; ETOPO1: NOAA",
+     "link": "https://registry.opendata.aws/terrain-tiles/",
+     "licence": "საჯარო მონაცემები, წყაროს მითითებით",
+     "changes": "სიმაღლეები გადავიდა 25-მეტრიან ბადეზე, ვაკეზე ხმაური მოშორდა",
+     "files": [
+      "data/p/*.bin",
+      "data/over.bin",
+      "data/far.bin",
+      "data/relief.jpg"
+     ]
+    },
+    {
+     "name": "ALOS World 3D 30 m (AW3D30)",
+     "author": "© JAXA (Japan Aerospace Exploration Agency); გავრცელება: OpenTopography",
+     "link": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30/aw3d30_e.htm",
+     "licence": "თავისუფალი გამოყენება JAXA-ს მითითებით",
+     "changes": "სიმაღლეები შეერთდა Copernicus-ის მონაცემებთან, გასუფთავდა და გადავიდა 25-მეტრიან ბადეზე",
+     "files": [
+      "data/p/*.bin"
+     ]
+    },
+    {
+     "name": "Copernicus DEM GLO-30",
+     "author": "© DLR e.V. 2010–2014 და © Airbus Defence and Space GmbH 2014–2018, მოწოდებულია COPERNICUS-ის ფარგლებში ევროკავშირისა და ESA-ს მიერ; გავრცელება: OpenTopography",
+     "link": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+     "licence": "Copernicus DEM GLO-30-ის თავისუფალი ლიცენზია",
+     "changes": "სიმაღლეები შეერთდა ALOS-ის მონაცემებთან, გასუფთავდა და გადავიდა 25-მეტრიან ბადეზე",
+     "files": [
+      "data/p/*.bin"
+     ]
+    },
+    {
+     "name": "Sentinel-2, 2026 წლის 23 აგვისტო",
+     "author": "შეიცავს Copernicus Sentinel-ის შეცვლილ მონაცემებს (2026); გავრცელება: Element 84 Earth Search",
+     "link": "https://sentinels.copernicus.eu",
+     "licence": "Copernicus Sentinel-ის თავისუფალი და ღია პირობები",
+     "changes": "სამი ფერის არხი შეიკრიბა ერთ სურათად და მიწის ფერად გამოიყენება",
+     "files": [
+      "data/sat.jpg"
+     ]
+    },
+    {
+     "name": "მუნიციპალიტეტის საზღვარი",
+     "author": "საქართველოს 3D გაციფრულება",
+     "link": "https://sakartvelo-3d.higgsfield.app",
+     "licence": "პროექტის მონაწილეებისთვის",
+     "changes": "უცვლელი",
+     "files": [
+      "outline.geojson",
+      "data/world.json"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ტექსტურები, Poly Haven",
+   "items": [
+    {
+     "name": "Brick Wall 003",
+     "author": "Rob Tuytel, Dimitrios Savva",
+     "link": "https://polyhaven.com/a/brick_wall_003",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_brick_wall_003.webp"
+     ]
+    },
+    {
+     "name": "Clay Roof Tiles 02",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/clay_roof_tiles_02",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_clay_roof_tiles_02.webp"
+     ]
+    },
+    {
+     "name": "Cobblestone Floor 08",
+     "author": "Rob Tuytel",
+     "link": "https://polyhaven.com/a/cobblestone_floor_08",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_cobblestone_floor_08.webp"
+     ]
+    },
+    {
+     "name": "Concrete Floor Worn 001",
+     "author": "Dimitrios Savva, Rico Cilliers",
+     "link": "https://polyhaven.com/a/concrete_floor_worn_001",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_concrete_floor_worn_001.webp",
+      "tex/w_concrete_floor_worn_001.webp"
+     ]
+    },
+    {
+     "name": "Corrugated Iron 02",
+     "author": "Jenelle van Heerden, Sergej Majboroda",
+     "link": "https://polyhaven.com/a/corrugated_iron_02",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_corrugated_iron_02.webp"
+     ]
+    },
+    {
+     "name": "Dry Mud Field 001",
+     "author": "Rob Tuytel, Rico Cilliers",
+     "link": "https://polyhaven.com/a/dry_mud_field_001",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_dry_mud_field_001.webp"
+     ]
+    },
+    {
+     "name": "Floor Pavement",
+     "author": "Dario Barresi, Charlotte Baglioni",
+     "link": "https://polyhaven.com/a/floor_pavement",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_floor_pavement.webp"
+     ]
+    },
+    {
+     "name": "Forest Leaves 02",
+     "author": "Rob Tuytel",
+     "link": "https://polyhaven.com/a/forest_leaves_02",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_forest_leaves_02.webp"
+     ]
+    },
+    {
+     "name": "Granite Tile 03",
+     "author": "Charlotte Baglioni",
+     "link": "https://polyhaven.com/a/granite_tile_03",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_granite_tile_03.webp"
+     ]
+    },
+    {
+     "name": "Gravel Road",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/gravel_road",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_gravel_road.webp",
+      "tex/n_gravel_road.webp"
+     ]
+    },
+    {
+     "name": "Large Red Bricks",
+     "author": "Rob Tuytel",
+     "link": "https://polyhaven.com/a/large_red_bricks",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_large_red_bricks.webp"
+     ]
+    },
+    {
+     "name": "Marble Cliff 02",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/marble_cliff_02",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_marble_cliff_02.webp"
+     ]
+    },
+    {
+     "name": "Mud Cracked Dry 03",
+     "author": "Dario Barresi, Dimitrios Savva",
+     "link": "https://polyhaven.com/a/mud_cracked_dry_03",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_mud_cracked_dry_03.webp"
+     ]
+    },
+    {
+     "name": "Old Stone Wall",
+     "author": "Charlotte Baglioni",
+     "link": "https://polyhaven.com/a/old_stone_wall",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_old_stone_wall.webp"
+     ]
+    },
+    {
+     "name": "Rock Face 03",
+     "author": "Dario Barresi, Rico Cilliers",
+     "link": "https://polyhaven.com/a/rock_face_03",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_rock_face_03.webp",
+      "tex/n_rock_face_03.webp"
+     ]
+    },
+    {
+     "name": "Rock Wall 13",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/rock_wall_13",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_rock_wall_13.webp"
+     ]
+    },
+    {
+     "name": "Rustic Stone Wall 02",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/rustic_stone_wall_02",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_rustic_stone_wall_02.webp"
+     ]
+    },
+    {
+     "name": "Sparse Grass",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/sparse_grass",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_sparse_grass.webp"
+     ]
+    },
+    {
+     "name": "Stony Dirt Path",
+     "author": "eye-candy.xyz",
+     "link": "https://polyhaven.com/a/stony_dirt_path",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_stony_dirt_path.webp",
+      "tex/n_stony_dirt_path.webp"
+     ]
+    },
+    {
+     "name": "Weathered Planks",
+     "author": "Dario Barresi, Dimitrios Savva",
+     "link": "https://polyhaven.com/a/weathered_planks",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_weathered_planks.webp"
+     ]
+    },
+    {
+     "name": "White Plaster Rough 01",
+     "author": "Rob Tuytel",
+     "link": "https://polyhaven.com/a/white_plaster_rough_01",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/w_white_plaster_rough_01.webp"
+     ]
+    },
+    {
+     "name": "Withered Grass",
+     "author": "Charlotte Baglioni",
+     "link": "https://polyhaven.com/a/withered_grass",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_withered_grass.webp",
+      "tex/n_withered_grass.webp"
+     ]
+    },
+    {
+     "name": "Worn Asphalt",
+     "author": "Amal Kumar",
+     "link": "https://polyhaven.com/a/worn_asphalt",
+     "licence": "CC0 1.0",
+     "changes": "შემცირდა, ფერი გათანაბრდა და webp ფორმატში შეინახა",
+     "files": [
+      "tex/g_worn_asphalt.webp",
+      "tex/n_worn_asphalt.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ხმები, Wikimedia Commons",
+   "items": [
+    {
+     "name": "Réveil des oiseaux",
+     "author": "Joseph Sardin",
+     "link": "https://commons.wikimedia.org/wiki/File:R%C3%A9veil_des_oiseaux.ogg",
+     "licence": "CC0 1.0",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/village.mp3"
+     ]
+    },
+    {
+     "name": "Forêt",
+     "author": "Joseph Sardin",
+     "link": "https://commons.wikimedia.org/wiki/File:For%C3%AAt_(Joseph_SARDIN).wav",
+     "licence": "CC0 1.0",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/forest.mp3"
+     ]
+    },
+    {
+     "name": "Nachtigall",
+     "author": "Membeth",
+     "link": "https://commons.wikimedia.org/wiki/File:Nachtigall.ogg",
+     "licence": "CC0 1.0",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/nightingale.mp3"
+     ]
+    },
+    {
+     "name": "Rooster crowing small",
+     "author": "Benchill",
+     "link": "https://commons.wikimedia.org/wiki/File:Rooster_crowing_small.ogv",
+     "licence": "საჯარო საკუთრება (Public domain)",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/rooster.mp3"
+     ]
+    },
+    {
+     "name": "Coq qui chante",
+     "author": "Denis Chardonnet",
+     "link": "https://commons.wikimedia.org/wiki/File:Coq_qui_chante_(DenisChardonnet).wav",
+     "licence": "CC0 1.0",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/rooster2.mp3"
+     ]
+    },
+    {
+     "name": "Chickens demanding food",
+     "author": "alys",
+     "link": "https://commons.wikimedia.org/wiki/File:Chickens_demanding_food.ogg",
+     "licence": "საჯარო საკუთრება (Public domain)",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/hens.mp3"
+     ]
+    },
+    {
+     "name": "Sheep bleating",
+     "author": "earthcalling",
+     "link": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg",
+     "licence": "საჯარო საკუთრება (Public domain)",
+     "changes": "ამოიჭრა მოკლე ნაწილი, ხმაური შემცირდა და mp3 ფორმატში შეინახა",
+     "files": [
+      "snd/sheep.mp3",
+      "snd/sheep2.mp3"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "პროგრამა და შრიფტი",
+   "items": [
+    {
+     "name": "three.js r188",
+     "author": "three.js-ის ავტორები",
+     "link": "https://threejs.org",
+     "licence": "MIT",
+     "changes": "უცვლელი",
+     "files": [
+      "lib/three.module.js",
+      "lib/three.core.js"
+     ]
+    },
+    {
+     "name": "Noto Sans Georgian",
+     "author": "The Noto Project Authors",
+     "link": "https://github.com/notofonts/georgian",
+     "licence": "SIL Open Font License 1.1",
+     "changes": "უცვლელი",
+     "files": [
+      "fonts/NotoSansGeorgian.ttf"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ადამიანები, მანქანები და ცხოველები",
+   "items": [
+    {
+     "name": "MakeHuman: ადამიანის საბაზო მოდელი, ჩონჩხი და ფორმები",
+     "author": "MakeHuman-ის გუნდი: Data Collection AB, Joel Palmius, Jonas Hauquier",
+     "link": "https://github.com/makehumancommunity/makehuman",
+     "licence": "CC0 1.0",
+     "changes": "base.obj, default.mhskel, default_weights.mhw და ასაკის, სქესის და აღნაგობის ფორმები. ათ ადამიანად იქცა, შემცირდა დაახლოებით 2 700 და 190 სამკუთხედამდე, ტუჩები შეერთდა, ჩონჩხი 22 ძვლამდე გამარტივდა",
+     "files": [
+      "models/life.bin"
+     ]
+    },
+    {
+     "name": "MakeHuman system assets: ტანსაცმელი, ფეხსაცმელი, თმა, თვალები და კანი",
+     "author": "makehuman_system (MakeHuman-ის გუნდი)",
+     "link": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+     "licence": "CC0 1.0",
+     "changes": "male_casualsuit01, 04, 05, 06, male_elegantsuit01, female_casualsuit01, 02, female_elegantsuit01, shoes01, 03, 04, 05, 06, short02, short04, ponytail01, braid01, eyebrow001, low-poly, brown_eye და ღია კანის ხუთი სურათი. წარწერები და ლოგოები მოშორდა, ფერები შეიცვალა, სურათები შემცირდა და გაერთიანდა",
+     "files": [
+      "models/life.bin",
+      "models/tex.bin"
+     ]
+    },
+    {
+     "name": "ადამიანების მოძრაობა, კეპი, თავსაფარი, მწყემსის ნაბდის ქუდი და ჯოხი",
+     "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+     "link": "",
+     "licence": "საკუთარი ნამუშევარი",
+     "changes": "",
+     "files": [
+      "models/life.bin"
+     ]
+    },
+    {
+     "name": "მანქანები, ავტობუსი, სატვირთო, ტრაქტორი და კომბაინი",
+     "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+     "link": "",
+     "licence": "საკუთარი ნამუშევარი",
+     "changes": "ფორმა კოდით აიგო რეალური ზომებით. მარკის ნიშნები და ნომრები არ აქვს",
+     "files": [
+      "models/life.bin",
+      "models/tex.bin"
+     ]
+    },
+    {
+     "name": "ცხვარი, ძროხა, ცხენი, ძაღლი, ქათამი, ინდაური, ორბი, ყვავი და მერცხალი",
+     "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+     "link": "",
+     "licence": "საკუთარი ნამუშევარი",
+     "changes": "ფორმა, ბეწვი, ბუმბული და მოძრაობა კოდით აიგო",
+     "files": [
+      "models/life.bin",
+      "models/tex.bin"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ამ თამაშისთვის შეიქმნა",
+   "items": [
+    {
+     "name": "ცნობილი ადგილების მოდელები, ფანჯრები, კარები, სახურავების ნაწილი, ფოთლები, ბალახი, ხეები, ველოსიპედი და თამაშის კოდი",
+     "author": "დაიწერა ამ პროექტისთვის Claude-ის დახმარებით",
+     "link": "",
+     "licence": "",
+     "changes": "",
+     "files": [
+      "js/landmarks/*.js",
+      "tex/o_*.webp",
+      "tex/l_*.webp",
+      "tex/grass.webp",
+      "js/*.js"
+     ]
+    },
+    {
+     "name": "ქარი, საბურავი, მდინარე, ჭრიჭინა, ძაღლის ყეფა, ბუ და ტოროლა",
+     "author": "გამოთვლილი ხმები, ჩანაწერი არ არის",
+     "link": "",
+     "licence": "",
+     "changes": "",
+     "files": [
+      "js/sound.js"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ფოტოები, რომლებსაც ადგილებს ვადარებდით",
+   "items": [
+    {
+     "name": "Dedoplistsqaro and Mount Nikoratsikhe (G.N. 2009)",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Dedoplistsqaro_and_Mount_Nikoratsikhe_(G.N._2009).jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Dedoplistskaro, Shota Rustaveli Street",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Dedoplistskaro,_Shota_Rustaveli_Street.jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Dedoplistskaro road, Georgia",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Dedoplistskaro_road,_Georgia.jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Dedoplistsqaro and Mt Nikoratsikhe",
+     "author": "Labrang",
+     "link": "https://commons.wikimedia.org/wiki/File:Dedoplistsqaro_and_Mt_Nikoratsikhe.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Entrance road of Dedoplistskaro",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Entrance_road_of_Dedoplistskaro.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Khornabuji",
+     "author": "AlexandreAssatiani",
+     "link": "https://commons.wikimedia.org/wiki/File:Khornabuji.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Ruins of Khornabuji",
+     "author": "AlexandreAssatiani",
+     "link": "https://commons.wikimedia.org/wiki/File:Ruins_of_Khornabuji.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Museum of Pirosmani",
+     "author": "Jaba1977",
+     "link": "https://commons.wikimedia.org/wiki/File:Museum_of_Pirosmani.jpg",
+     "licence": "Attribution",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "House of Niko Pirosmani in Mirzaani",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:House_of_Niko_Pirosmani_in_Mirzaani.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "ამაღლების ტაძარი",
+     "author": "Tamar_Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%90%E1%83%9B%E1%83%90%E1%83%A6%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1_%E1%83%A2%E1%83%90%E1%83%AB%E1%83%90%E1%83%A0%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "ოზაანის ამაღლების ტაძარი",
+     "author": "Tamar_Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%9D%E1%83%96%E1%83%90%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1_%E1%83%90%E1%83%9B%E1%83%90%E1%83%A6%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1_%E1%83%A2%E1%83%90%E1%83%AB%E1%83%90%E1%83%A0%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "ოზაანის ამაღლების ეკლესია",
+     "author": "Tamar_Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%9D%E1%83%96%E1%83%90%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1_%E1%83%90%E1%83%9B%E1%83%90%E1%83%A6%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1_%E1%83%94%E1%83%99%E1%83%9A%E1%83%94%E1%83%A1%E1%83%98%E1%83%90.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Zgmurdli Church, Gamarjveba",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Zgmurdli_Church,_Gamarjveba.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Patara Tba near Samreklo",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Patara_Tba_near_Samreklo.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Typical volcanic peaks around Dedoplistskaro",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Typical_volcanic_peaks_around_Dedoplistskaro.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Village of Ozaani",
+     "author": "Jaba1977",
+     "link": "https://commons.wikimedia.org/wiki/File:Village_of_Ozaani.jpg",
+     "licence": "Attribution",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Main road through Ozaani",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Main_road_through_Ozaani.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Ozaani",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Ozaani.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Elia Monastery near Dedoplistskaro",
+     "author": "Labrang",
+     "link": "https://commons.wikimedia.org/wiki/File:Elia_Monastery_near_Dedoplistskaro.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Mount Elia and Mount Nikoratsikhe",
+     "author": "Yasuhiro Kojima",
+     "link": "https://commons.wikimedia.org/wiki/File:Mount_Elia_and_Mount_Nikoratsikhe.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Vaslovani National Reserve, Kakheti, Georgia",
+     "author": "Paata Vardanashvili from Tbilisi, Georgia",
+     "link": "https://commons.wikimedia.org/wiki/File:Vaslovani_National_Reserve,_Kakheti,_Georgia.jpg",
+     "licence": "CC BY 2.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Vashlovani Main Visitors Centre 2014",
+     "author": "Karel61",
+     "link": "https://commons.wikimedia.org/wiki/File:Vashlovani_Main_Visitors_Centre_2014.JPG",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "ვაშლოვანი, მიჯნისყურე 2",
+     "author": "Anri137",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%95%E1%83%90%E1%83%A8%E1%83%9A%E1%83%9D%E1%83%95%E1%83%90%E1%83%9C%E1%83%98,_%E1%83%9B%E1%83%98%E1%83%AF%E1%83%9C%E1%83%98%E1%83%A1%E1%83%A7%E1%83%A3%E1%83%A0%E1%83%94_2.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "268A7592",
+     "author": "Paata vardanashvili",
+     "link": "https://commons.wikimedia.org/wiki/File:268A7592.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Vashlovani 4",
+     "author": "Anri137",
+     "link": "https://commons.wikimedia.org/wiki/File:Vashlovani_4.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Usakhelo Viewpoint in Vashlovani NP",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Usakhelo_Viewpoint_in_Vashlovani_NP.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "მიჯნისყურე, ვაშლოვანი",
+     "author": "Anri137",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%9B%E1%83%98%E1%83%AF%E1%83%9C%E1%83%98%E1%83%A1%E1%83%A7%E1%83%A3%E1%83%A0%E1%83%94,_%E1%83%95%E1%83%90%E1%83%A8%E1%83%9A%E1%83%9D%E1%83%95%E1%83%90%E1%83%9C%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Საკმლის ხე, ვაშლოვანის სახელმწიფო ნაკრძალში",
+     "author": "Lasha ge",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%B2%A1%E1%83%90%E1%83%99%E1%83%9B%E1%83%9A%E1%83%98%E1%83%A1_%E1%83%AE%E1%83%94,_%E1%83%95%E1%83%90%E1%83%A8%E1%83%9A%E1%83%9D%E1%83%95%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1_%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%9A%E1%83%9B%E1%83%AC%E1%83%98%E1%83%A4%E1%83%9D_%E1%83%9C%E1%83%90%E1%83%99%E1%83%A0%E1%83%AB%E1%83%90%E1%83%9A%E1%83%A8%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Ტახტითეფას ტალახიანი ვულკანი",
+     "author": "Lasha ge",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%B2%A2%E1%83%90%E1%83%AE%E1%83%A2%E1%83%98%E1%83%97%E1%83%94%E1%83%A4%E1%83%90%E1%83%A1_%E1%83%A2%E1%83%90%E1%83%9A%E1%83%90%E1%83%AE%E1%83%98%E1%83%90%E1%83%9C%E1%83%98_%E1%83%95%E1%83%A3%E1%83%9A%E1%83%99%E1%83%90%E1%83%9C%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Vashlovanis nakrdzali",
+     "author": "Zurajanashvili",
+     "link": "https://commons.wikimedia.org/wiki/File:Vashlovanis_nakrdzali.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Vil. Japaridze (G.N. 2009)",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Vil._Japaridze_(G.N._2009).jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Abandoned plane and buildings at Zemo Kedi airfield, Georgia",
+     "author": "FingerWiki",
+     "link": "https://commons.wikimedia.org/wiki/File:Abandoned_plane_and_buildings_at_Zemo_Kedi_airfield,_Georgia.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Abandoned airbase Greater Shiraki - Bolshiye Shiraki in Georgia",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Abandoned_airbase_Greater_Shiraki_-_Bolshiye_Shiraki_in_Georgia.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Shiraki Plain - the road to Kasristskali",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Shiraki_Plain_-_the_road_to_Kasristskali.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "View over abandoned airbase Greater Shiraki - Bolshiye Shiraki",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:View_over_abandoned_airbase_Greater_Shiraki_-_Bolshiye_Shiraki.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Eldari Lowland with the ridge of Vashlovani NP",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Eldari_Lowland_with_the_ridge_of_Vashlovani_NP.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "წმინდა სტეფანეს ეკლესია",
+     "author": "Tamar_Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%AC%E1%83%9B%E1%83%98%E1%83%9C%E1%83%93%E1%83%90_%E1%83%A1%E1%83%A2%E1%83%94%E1%83%A4%E1%83%90%E1%83%9C%E1%83%94%E1%83%A1_%E1%83%94%E1%83%99%E1%83%9A%E1%83%94%E1%83%A1%E1%83%98%E1%83%90.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "წმინდა სტეფანეს ეკლესია ოზაანში",
+     "author": "Tamar Mekhrisvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%AC%E1%83%9B%E1%83%98%E1%83%9C%E1%83%93%E1%83%90_%E1%83%A1%E1%83%A2%E1%83%94%E1%83%A4%E1%83%90%E1%83%9C%E1%83%94%E1%83%A1_%E1%83%94%E1%83%99%E1%83%9A%E1%83%94%E1%83%A1%E1%83%98%E1%83%90_%E1%83%9D%E1%83%96%E1%83%90%E1%83%90%E1%83%9C%E1%83%A8%E1%83%98.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Ozaani Trinity church",
+     "author": "Tamar Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:Ozaani_Trinity_church.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "ცლუნკაანის \"ყოველწმინდა\"",
+     "author": "Tamar_Mekhrishvili",
+     "link": "https://commons.wikimedia.org/wiki/File:%E1%83%AA%E1%83%9A%E1%83%A3%E1%83%9C%E1%83%99%E1%83%90%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1_%22%E1%83%A7%E1%83%9D%E1%83%95%E1%83%94%E1%83%9A%E1%83%AC%E1%83%9B%E1%83%98%E1%83%9C%E1%83%93%E1%83%90%22.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Saint Ioseb Alaverdeli Church, Mirzaani 3",
+     "author": "Yasuhiro Kojima",
+     "link": "https://commons.wikimedia.org/wiki/File:Saint_Ioseb_Alaverdeli_Church,_Mirzaani_3.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Saint Ioseb Alaverdeli Church, Mirzaani 1",
+     "author": "Yasuhiro Kojima",
+     "link": "https://commons.wikimedia.org/wiki/File:Saint_Ioseb_Alaverdeli_Church,_Mirzaani_1.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Arkhiloskalo, Georgia - panoramio (1)",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Arkhiloskalo,_Georgia_-_panoramio_(1).jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Village Gamarjveba (Dedoflistskaro)",
+     "author": "Jaba1977",
+     "link": "https://commons.wikimedia.org/wiki/File:Village_Gamarjveba_(Dedoflistskaro).jpg",
+     "licence": "Attribution",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Road Iliatsminda-Bodbe-Gamarjveba (near Gamarjveba)",
+     "author": "G.N.",
+     "link": "https://commons.wikimedia.org/wiki/File:Road_Iliatsminda-Bodbe-Gamarjveba_(near_Gamarjveba).jpg",
+     "licence": "CC BY-SA 3.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Junction of Sh39 with Sh41 at Gamarjveba",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Junction_of_Sh39_with_Sh41_at_Gamarjveba.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "View of Gamardzjveba",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:View_of_Gamardzjveba.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Entrance to Kasristskali village",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Entrance_to_Kasristskali_village.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Kasristskali, Georgia",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Kasristskali,_Georgia.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Zemo Kedi entrance",
+     "author": "Okorok",
+     "link": "https://commons.wikimedia.org/wiki/File:Zemo_Kedi_entrance.jpg",
+     "licence": "CC BY-SA 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Sabatlo",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Sabatlo.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Entrance of Sabatlo village",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Entrance_of_Sabatlo_village.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    },
+    {
+     "name": "Sabatlo village, Kakheti",
+     "author": "Jelger Groeneveld",
+     "link": "https://commons.wikimedia.org/wiki/File:Sabatlo_village,_Kakheti.jpg",
+     "licence": "CC BY 4.0",
+     "changes": "მხოლოდ ვუყურებდით, თამაშში მათი არცერთი ნაწილი არ არის",
+     "files": []
+    }
+   ]
+  }
+ ]
+}
